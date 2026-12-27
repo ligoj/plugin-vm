@@ -72,11 +72,13 @@
               {{ t(`service:vm:${String(item.operation).toLowerCase()}`) }}
             </template>
             <template #item.actions="{ item }">
-              <v-btn icon size="small" variant="text" :title="t('common.edit')" @click="openEditSchedule(item)">
+              <v-btn icon size="small" variant="text" :aria-label="t('common.edit')" @click="openEditSchedule(item)">
                 <v-icon size="small">mdi-pencil</v-icon>
+                <v-tooltip activator="parent" location="top"><LjTip :title="t('common.edit')" :text="t('service:vm:tip-schedule-edit')" /></v-tooltip>
               </v-btn>
-              <v-btn icon size="small" variant="text" color="error" :title="t('common.delete')" @click="askDeleteSchedule(item)">
+              <v-btn icon size="small" variant="text" color="error" :aria-label="t('common.delete')" @click="askDeleteSchedule(item)">
                 <v-icon size="small">mdi-delete</v-icon>
+                <v-tooltip activator="parent" location="top"><LjTip :title="t('common.delete')" :text="t('service:vm:tip-schedule-delete')" /></v-tooltip>
               </v-btn>
             </template>
           </LigojDataTable>
@@ -136,10 +138,11 @@
               <v-btn
                 v-if="!item.pending"
                 icon size="small" variant="text" color="error"
-                :title="t('service:vm:snapshot-delete')"
+                :aria-label="t('service:vm:snapshot-delete')"
                 @click="askDeleteSnapshot(item)"
               >
                 <v-icon size="small">mdi-delete</v-icon>
+                <v-tooltip activator="parent" location="top"><LjTip :title="t('service:vm:snapshot-delete')" :text="t('service:vm:tip-snapshot-delete')" /></v-tooltip>
               </v-btn>
             </template>
           </LigojDataTable>

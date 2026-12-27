@@ -2,6 +2,11 @@
 // setup.js: stub fetch, localStorage, and the observers Vuetify overlays
 // need under jsdom.
 import { vi, beforeEach } from 'vitest'
+import { config } from '@vue/test-utils'
+// The host registers its rich tooltip content globally (main.js): plug-in templates use <LjTip> with no import
+import LjTip from '@/components/LjTip.vue'
+
+config.global.components = { ...config.global.components, LjTip }
 
 globalThis.fetch = vi.fn()
 

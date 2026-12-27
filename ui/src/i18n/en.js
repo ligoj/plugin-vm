@@ -81,4 +81,8 @@ export default {
 
   'error.vm-cron': 'Invalid CRON expression',
   'error.vm-cron-second': 'Valid CRON expression, but cannot be every second',
+  // Rich tooltips (LjTip of the host)
+  'service:vm:tip-schedule-edit': "Change when this operation runs.",
+  'service:vm:tip-schedule-delete': "Stop running this operation on schedule.",
+  'service:vm:tip-snapshot-delete': "Remove this snapshot for good. You confirm first.",
 }
