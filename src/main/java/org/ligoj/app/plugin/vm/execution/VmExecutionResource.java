@@ -293,7 +293,7 @@ public class VmExecutionResource implements LongTaskRunnerSubscription<VmExecuti
 	private void writeExecutionStatus(final Writer writer, final VmExecution execution, final FastDateFormat df)
 			throws IOException {
 		writer.write(';');
-		writer.write(df.format(execution.getDate()));
+		writer.write(df.format(execution.getDate().toEpochMilli()));
 		writer.write(';');
 		writer.write(String.valueOf(execution.getDate().toEpochMilli()));
 		writer.write(';');

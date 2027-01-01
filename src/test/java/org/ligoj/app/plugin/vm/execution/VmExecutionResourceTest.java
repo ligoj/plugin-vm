@@ -338,11 +338,14 @@ class VmExecutionResourceTest extends AbstractServerTest {
 
 	}
 
+	/**
+	 * Return a resource running its tasks inside the transaction of the test: the test data are not committed.
+	 */
 	private VmExecutionResource newVmExecutionResource() {
 		VmExecutionResource resource = new VmExecutionResource() {
 			@Override
 			public VmExecutionStatus startTask(final Integer lockedId, final Consumer<VmExecutionStatus> initializer) {
-				return super.startTask(lockedId, initializer);
+				return startTaskInternal(lockedId, initializer);
 			}
 
 			@Override
@@ -353,7 +356,7 @@ class VmExecutionResourceTest extends AbstractServerTest {
 			@Override
 			public VmExecutionStatus endTask(final Integer lockedId, final boolean failed,
 					final Consumer<VmExecutionStatus> finalizer) {
-				return super.endTask(lockedId, failed, finalizer);
+				return endTaskInternal(lockedId, failed, finalizer);
 			}
 
 		};

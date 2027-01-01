@@ -32,6 +32,7 @@ import java.nio.charset.StandardCharsets;
 import java.util.Collections;
 import java.util.Date;
 import java.util.List;
+import java.util.function.Consumer;
 
 import static org.mockito.Mockito.*;
 
@@ -71,6 +72,12 @@ class VmSnapshotResourceTest extends AbstractServerTest {
 			@Override
 			public VmSnapshotStatus getTask(final int subscription) {
 				return getTaskRepository().findBy("locked.id", subscription);
+			}
+
+			@Override
+			public VmSnapshotStatus startTask(final Integer lockedId, final Consumer<VmSnapshotStatus> initializer) {
+				// Inside the transaction of the test: the test data are not committed
+				return startTaskInternal(lockedId, initializer);
 			}
 		};
 		applicationContext.getAutowireCapableBeanFactory().autowireBean(resource);
