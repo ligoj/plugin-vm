@@ -43,6 +43,8 @@ import java.io.ByteArrayOutputStream;
 import java.io.IOException;
 import java.nio.charset.StandardCharsets;
 import java.time.Instant;
+import java.time.LocalDate;
+import java.time.ZoneId;
 import java.util.ArrayList;
 import java.util.Collections;
 import java.util.Map;
@@ -365,6 +367,13 @@ class VmExecutionResourceTest extends AbstractServerTest {
 		return resource;
 	}
 
+	/**
+	 * Return the timestamp of the first day of a year, in the time zone of the computer running the test.
+	 */
+	private long newYear(final int year) {
+		return LocalDate.of(year, 1, 1).atStartOfDay(ZoneId.systemDefault()).toInstant().toEpochMilli();
+	}
+
 	@Test
 	void downloadNodeSchedulesReport() throws Exception {
 		final var resource = newVmExecutionResource();
@@ -420,7 +429,7 @@ class VmExecutionResourceTest extends AbstractServerTest {
 		lines = IOUtils.readLines(new ByteArrayInputStream(output.toByteArray()), StandardCharsets.UTF_8);
 		Assertions.assertEquals(2, lines.size());
 		Assertions.assertTrue(lines.get(1).matches(
-						"\\d+;\\d+;ligoj-jupiter;Jupiter;service:vm:test:test;0 0 0 1 1 \\? 2050;OFF;.+;.+;POWERED_ON;SHUTDOWN;vm1;_system;true;;;2050/01/01 00:00:00;2524604400000"),
+						"\\d+;\\d+;ligoj-jupiter;Jupiter;service:vm:test:test;0 0 0 1 1 \\? 2050;OFF;.+;.+;POWERED_ON;SHUTDOWN;vm1;_system;true;;;2050/01/01 00:00:00;" + newYear(2050)),
 				"Was : " + lines.get(1));
 
 		// Next execution where schedule CRON has been updated
@@ -458,7 +467,7 @@ class VmExecutionResourceTest extends AbstractServerTest {
 		lines = IOUtils.readLines(new ByteArrayInputStream(output.toByteArray()), StandardCharsets.UTF_8);
 		Assertions.assertEquals(3, lines.size());
 		Assertions.assertTrue(lines.get(2).matches(
-						"\\d+;\\d+;ligoj-jupiter;Jupiter;service:vm:test:test;0 0 0 1 1 \\? 2049;ON;.+;.+;POWERED_OFF;ON;;_system;true;;;2049/01/01 00:00:00;2493068400000"),
+						"\\d+;\\d+;ligoj-jupiter;Jupiter;service:vm:test:test;0 0 0 1 1 \\? 2049;ON;.+;.+;POWERED_OFF;ON;;_system;true;;;2049/01/01 00:00:00;" + newYear(2049)),
 				"Was : " + lines.get(2));
 	}
 
